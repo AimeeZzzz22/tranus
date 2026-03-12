@@ -113,12 +113,10 @@ async def analyze_conflict(payload: ConflictInput):
 
     try:
         response = gemini_client.models.generate_content(
-            model="gemini-2.0-flash",
-            contents=[
-                {"role": "system", "parts": [{"text": SYSTEM_INSTRUCTION}]},
-                {"role": "user", "parts": [{"text": user_prompt}]},
-            ],
+            model="gemini-2.5-flash",
+            contents=[{"role": "user", "parts": [{"text": user_prompt}]}],
             config={
+                "system_instruction": SYSTEM_INSTRUCTION,
                 "response_mime_type": "application/json",
             },
         )

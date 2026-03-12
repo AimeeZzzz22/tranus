@@ -1,7 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import clsx from "clsx";
+
+// Browser speech recognition (Chrome, Edge; Safari has limited support)
+interface SpeechRecognitionLike extends EventTarget {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  start(): void;
+  stop(): void;
+  onresult: ((e: { results: { [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } }; resultIndex: number }) => void) | null;
+  onend: (() => void) | null;
+  onerror: ((e: Event) => void) | null;
+}
+const getSpeechRecognition = (): (new () => SpeechRecognitionLike) | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as Window & { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+};
 
 type ConflictResult = {
   partner_a_feelings: string[];
@@ -29,8 +46,81 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ConflictResult | null>(null);
+  const [listeningFor, setListeningFor] = useState<"a" | "b" | null>(null);
+  const [speechError, setSpeechError] = useState<string | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const canAnalyze = partnerA.trim().length > 0 && partnerB.trim().length > 0;
+
+  const stopListening = useCallback(() => {
+    const rec = recognitionRef.current;
+    if (rec) {
+      try {
+        rec.stop();
+      } catch {
+        // ignore
+      }
+      recognitionRef.current = null;
+    }
+    setListeningFor(null);
+  }, []);
+
+  const startVoiceInput = useCallback(
+    (partner: "a" | "b") => {
+      const SpeechRecognitionClass = getSpeechRecognition();
+      if (!SpeechRecognitionClass) {
+        setSpeechError("Voice input is not supported in this browser. Try Chrome or Edge.");
+        return;
+      }
+      setSpeechError(null);
+      stopListening();
+      const rec = new SpeechRecognitionClass();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = "en-US";
+      rec.onresult = (e: { results: { [i: number]: { isFinal: boolean; [j: number]: { transcript: string } } }; resultIndex: number }) => {
+        const last = e.results[e.resultIndex];
+        const transcript = (last[0] as { transcript: string } | undefined)?.transcript ?? "";
+        if (!transcript.trim()) return;
+        if (last.isFinal) {
+          if (partner === "a") {
+            setPartnerA((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          } else {
+            setPartnerB((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          }
+        }
+      };
+      rec.onend = () => {
+        recognitionRef.current = null;
+        setListeningFor(null);
+      };
+      rec.onerror = (e: Event) => {
+        const err = e as { error?: string };
+        if (err.error === "not-allowed") {
+          setSpeechError("Microphone access was denied.");
+        } else {
+          setSpeechError("Voice input failed. Try again.");
+        }
+        setListeningFor(null);
+        recognitionRef.current = null;
+      };
+      recognitionRef.current = rec;
+      setListeningFor(partner);
+      rec.start();
+    },
+    [stopListening]
+  );
+
+  const toggleVoiceInput = useCallback(
+    (partner: "a" | "b") => {
+      if (listeningFor === partner) {
+        stopListening();
+      } else {
+        startVoiceInput(partner);
+      }
+    },
+    [listeningFor, startVoiceInput, stopListening]
+  );
 
   const handleAnalyze = async () => {
     if (!canAnalyze || loading) return;
@@ -106,11 +196,25 @@ export default function HomePage() {
 
         <section className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-slate-100">
-            <h2 className="mb-2 text-sm font-medium text-slate-800">
-              Partner A
-            </h2>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-sm font-medium text-slate-800">Partner A</h2>
+              <button
+                type="button"
+                onClick={() => toggleVoiceInput("a")}
+                className={clsx(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
+                  listeningFor === "a"
+                    ? "bg-red-100 text-red-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                )}
+                title={listeningFor === "a" ? "Stop listening" : "Start voice input"}
+              >
+                <span aria-hidden>🎤</span>
+                {listeningFor === "a" ? "Listening…" : "Voice input"}
+              </button>
+            </div>
             <p className="mb-3 text-xs text-slate-500">
-              Paste or describe what you said, did, or felt during the conflict.
+              Paste or describe what you said, did, or felt during the conflict. You can also use voice input.
             </p>
             <textarea
               className="h-52 w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-sm text-slate-800 outline-none ring-accent.soft focus:bg-white focus:ring-2"
@@ -121,11 +225,25 @@ export default function HomePage() {
           </div>
 
           <div className="rounded-2xl bg-card p-5 shadow-sm ring-1 ring-slate-100">
-            <h2 className="mb-2 text-sm font-medium text-slate-800">
-              Partner B
-            </h2>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-sm font-medium text-slate-800">Partner B</h2>
+              <button
+                type="button"
+                onClick={() => toggleVoiceInput("b")}
+                className={clsx(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
+                  listeningFor === "b"
+                    ? "bg-red-100 text-red-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                )}
+                title={listeningFor === "b" ? "Stop listening" : "Start voice input"}
+              >
+                <span aria-hidden>🎤</span>
+                {listeningFor === "b" ? "Listening…" : "Voice input"}
+              </button>
+            </div>
             <p className="mb-3 text-xs text-slate-500">
-              Paste or describe what you said, did, or felt during the conflict.
+              Paste or describe what you said, did, or felt during the conflict. You can also use voice input.
             </p>
             <textarea
               className="h-52 w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-sm text-slate-800 outline-none ring-accent.soft focus:bg-white focus:ring-2"
@@ -135,6 +253,12 @@ export default function HomePage() {
             />
           </div>
         </section>
+
+        {speechError && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+            {speechError}
+          </div>
+        )}
 
         <div className="flex flex-col items-center gap-3 md:flex-row md:justify-between">
           <button
