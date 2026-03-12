@@ -1,0 +1,127 @@
+0 verbose cli /opt/homebrew/Cellar/node/24.4.0/bin/node /opt/homebrew/bin/npm
+1 info using npm@11.4.2
+2 info using node@v24.4.0
+3 silly config load:file:/opt/homebrew/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/aimeez/transus-frontend/.npmrc
+5 silly config load:file:/Users/aimeez/.npmrc
+6 silly config load:file:/opt/homebrew/etc/npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" "./.npm-cache"
+9 verbose logfile logs-max:10 dir:/Users/aimeez/transus-frontend/.npm-cache/_logs/2026-03-12T03_14_51_494Z-
+10 verbose logfile /Users/aimeez/transus-frontend/.npm-cache/_logs/2026-03-12T03_14_51_494Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest next@14.2.10
+15 silly packumentCache full:https://registry.npmjs.org/next cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/next 856ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/next set size:undefined disposed:false
+18 silly fetch manifest @opentelemetry/api@^1.1.0
+19 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/@opentelemetry%2fapi 70ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/@opentelemetry%2fapi set size:undefined disposed:false
+22 silly fetch manifest @playwright/test@^1.41.2
+23 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest cache-miss
+24 http fetch GET 200 https://registry.npmjs.org/@playwright%2ftest 141ms (cache miss)
+25 silly packumentCache full:https://registry.npmjs.org/@playwright%2ftest set size:undefined disposed:false
+26 silly fetch manifest react@18.3.1
+27 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/react 98ms (cache miss)
+29 silly packumentCache full:https://registry.npmjs.org/react set size:undefined disposed:false
+30 silly fetch manifest react-dom@18.3.1
+31 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+32 http fetch GET 200 https://registry.npmjs.org/react-dom 197ms (cache miss)
+33 silly packumentCache full:https://registry.npmjs.org/react-dom set size:undefined disposed:false
+34 silly fetch manifest sass@^1.3.0
+35 silly packumentCache full:https://registry.npmjs.org/sass cache-miss
+36 http fetch GET 200 https://registry.npmjs.org/sass 38ms (cache miss)
+37 silly packumentCache full:https://registry.npmjs.org/sass set size:undefined disposed:false
+38 silly fetch manifest typescript@^5.6.3
+39 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+40 http fetch GET 200 https://registry.npmjs.org/typescript 175ms (cache miss)
+41 silly packumentCache full:https://registry.npmjs.org/typescript set size:undefined disposed:false
+42 silly fetch manifest tailwindcss@^3.4.14
+43 silly packumentCache full:https://registry.npmjs.org/tailwindcss cache-miss
+44 http fetch GET 200 https://registry.npmjs.org/tailwindcss 191ms (cache miss)
+45 silly packumentCache full:https://registry.npmjs.org/tailwindcss set size:undefined disposed:false
+46 silly fetch manifest postcss@^8.4.49
+47 silly packumentCache full:https://registry.npmjs.org/postcss cache-miss
+48 http fetch GET 200 https://registry.npmjs.org/postcss 51ms (cache miss)
+49 silly packumentCache full:https://registry.npmjs.org/postcss set size:undefined disposed:false
+50 silly fetch manifest autoprefixer@^10.4.20
+51 silly packumentCache full:https://registry.npmjs.org/autoprefixer cache-miss
+52 http fetch GET 200 https://registry.npmjs.org/autoprefixer 47ms (cache miss)
+53 silly packumentCache full:https://registry.npmjs.org/autoprefixer set size:undefined disposed:false
+54 silly fetch manifest clsx@^2.1.1
+55 silly packumentCache full:https://registry.npmjs.org/clsx cache-miss
+56 http fetch GET 200 https://registry.npmjs.org/clsx 37ms (cache miss)
+57 silly packumentCache full:https://registry.npmjs.org/clsx set size:undefined disposed:false
+58 silly fetch manifest @types/node@^22.10.1
+59 silly packumentCache full:https://registry.npmjs.org/@types%2fnode cache-miss
+60 http fetch GET 200 https://registry.npmjs.org/@types%2fnode 110ms (cache miss)
+61 silly packumentCache full:https://registry.npmjs.org/@types%2fnode set size:undefined disposed:false
+62 silly fetch manifest @types/react@^18.3.12
+63 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+64 http fetch GET 200 https://registry.npmjs.org/@types%2freact 130ms (cache miss)
+65 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:undefined disposed:false
+66 silly fetch manifest @types/react-dom@^18.3.1
+67 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom cache-miss
+68 http fetch GET 200 https://registry.npmjs.org/@types%2freact-dom 44ms (cache miss)
+69 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom set size:undefined disposed:false
+70 silly fetch manifest eslint@^9.15.0
+71 silly packumentCache full:https://registry.npmjs.org/eslint cache-miss
+72 http fetch GET 200 https://registry.npmjs.org/eslint 43ms (cache miss)
+73 silly packumentCache full:https://registry.npmjs.org/eslint set size:undefined disposed:false
+74 silly fetch manifest jiti@*
+75 silly packumentCache full:https://registry.npmjs.org/jiti cache-miss
+76 http fetch GET 200 https://registry.npmjs.org/jiti 36ms (cache miss)
+77 silly packumentCache full:https://registry.npmjs.org/jiti set size:undefined disposed:false
+78 silly fetch manifest eslint-config-next@14.2.10
+79 silly packumentCache full:https://registry.npmjs.org/eslint-config-next cache-miss
+80 http fetch GET 200 https://registry.npmjs.org/eslint-config-next 103ms (cache miss)
+81 silly packumentCache full:https://registry.npmjs.org/eslint-config-next set size:undefined disposed:false
+82 silly fetch manifest eslint@^7.23.0 || ^8.0.0
+83 silly packumentCache full:https://registry.npmjs.org/eslint cache-miss
+84 http cache https://registry.npmjs.org/eslint 11ms (cache hit)
+85 silly packumentCache full:https://registry.npmjs.org/eslint set size:1963267 disposed:false
+86 verbose stack Error: unable to resolve dependency tree
+86 verbose stack     at #failPeerConflict (/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1374:25)
+86 verbose stack     at #loadPeerSet (/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1340:33)
+86 verbose stack     at async #buildDepStep (/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:915:11)
+86 verbose stack     at async Arborist.buildIdealTree (/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:182:7)
+86 verbose stack     at async Promise.all (index 1)
+86 verbose stack     at async Arborist.reify (/opt/homebrew/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/reify.js:131:5)
+86 verbose stack     at async Install.exec (/opt/homebrew/lib/node_modules/npm/lib/commands/install.js:149:5)
+86 verbose stack     at async Npm.exec (/opt/homebrew/lib/node_modules/npm/lib/npm.js:208:9)
+86 verbose stack     at async module.exports (/opt/homebrew/lib/node_modules/npm/lib/cli/entry.js:67:5)
+87 error code ERESOLVE
+88 error ERESOLVE unable to resolve dependency tree
+89 error
+90 error While resolving: transus-frontend@0.1.0
+90 error Found: eslint@9.39.4
+90 error node_modules/eslint
+90 error   dev eslint@"^9.15.0" from the root project
+90 error
+90 error Could not resolve dependency:
+90 error peer eslint@"^7.23.0 || ^8.0.0" from eslint-config-next@14.2.10
+90 error node_modules/eslint-config-next
+90 error   dev eslint-config-next@"14.2.10" from the root project
+90 error
+90 error Fix the upstream dependency conflict, or retry
+90 error this command with --force or --legacy-peer-deps
+90 error to accept an incorrect (and potentially broken) dependency resolution.
+91 error
+91 error
+91 error For a full report see:
+91 error /Users/aimeez/transus-frontend/.npm-cache/_logs/2026-03-12T03_14_51_494Z-eresolve-report.txt
+92 silly unfinished npm timer reify 1773285291865
+93 silly unfinished npm timer reify:loadTrees 1773285291867
+94 silly unfinished npm timer idealTree:buildDeps 1773285291876
+95 silly unfinished npm timer idealTree:#root 1773285291876
+96 verbose cwd /Users/aimeez/transus-frontend
+97 verbose os Darwin 25.3.0
+98 verbose node v24.4.0
+99 verbose npm  v11.4.2
+100 verbose exit 1
+101 verbose code 1
+102 error A complete log of this run can be found in: /Users/aimeez/transus-frontend/.npm-cache/_logs/2026-03-12T03_14_51_494Z-debug-0.log
